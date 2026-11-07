@@ -534,6 +534,11 @@ func (m *Model) dispatchScopes() []common.Scope {
 	primary := m.primary()
 	if top, ok := m.topLayer(); ok && top.model != primary {
 		scopes = append(scopes, top.model.Scopes()...)
+	} else if m.splitContainer.ContentVisible() && !m.splitContainer.ContentFocused() {
+		// Preview-specific bindings should override primary-view bindings when
+		// the preview is visible beside the primary view.
+		scopes = append(scopes, m.splitContainer.Scopes(nil)...)
+		scopes = append(scopes, primary.Scopes()...)
 	} else {
 		content := m.splitScopes(primary.Scopes())
 		// The bookmarks and workspaces views belong to the revisions view.
