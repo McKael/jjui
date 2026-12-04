@@ -465,7 +465,7 @@ func (m *Model) viewBookmarks(dl *render.DisplayContext, box layout.Box) {
 				// The block cursor matches a focused text object in the log.
 				cursor := tea.NewCursor(0, 0)
 				cursor.Shape = tea.CursorBlock
-				cursor.Blink = true
+				cursor.Blink = false
 				dl.SetCursorAt(cursor, box.R.Min.X+x+1, box.R.Min.Y)
 			}
 		}
